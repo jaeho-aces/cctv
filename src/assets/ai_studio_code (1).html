@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Ops Dashboard</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* 커스텀 스크롤바 */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1e293b; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+        .progress-bar { transition: width 1s ease-in-out; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-200">
+
+    <div class="flex h-screen overflow-hidden">
+
+        <!-- Sidebar (PC 전용) -->
+        <aside class="w-64 bg-slate-800 border-r border-slate-700 flex flex-col hidden md:flex">
+            <div class="h-16 flex items-center px-6 border-b border-slate-700">
+                <div class="flex items-center gap-2 text-indigo-400 font-bold text-xl">
+                    <i data-lucide="activity"></i>
+                    <span>NetGuard</span>
+                </div>
+            </div>
+            <nav class="flex-1 p-4 space-y-2">
+                <a href="#" class="flex items-center gap-3 px-4 py-3 bg-indigo-600/20 text-indigo-300 rounded-lg border border-indigo-500/30">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span class="font-medium">대시보드</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-700/50 hover:text-slate-200 rounded-lg transition">
+                    <i data-lucide="server"></i>
+                    <span>서버 목록</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-700/50 hover:text-slate-200 rounded-lg transition">
+                    <i data-lucide="settings"></i>
+                    <span>설정</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col overflow-hidden">
+            
+            <!-- Top Header -->
+            <header class="h-16 bg-slate-800/50 backdrop-blur-md border-b border-slate-700 flex items-center justify-between px-6">
+                <h1 class="text-xl font-semibold text-white">인프라 모니터링</h1>
+                <div class="flex items-center gap-4">
+                    <button class="p-2 text-slate-400 hover:text-white hover:bg-slate-700 rounded-full relative">
+                        <i data-lucide="bell"></i>
+                        <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Scrollable Content -->
+            <div class="flex-1 overflow-auto p-6 space-y-6">
+                
+                <!-- Stats Summary (상단 요약) -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <!-- Total -->
+                    <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 shadow-lg">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-slate-400 text-sm font-medium">전체 서버</p>
+                                <h3 class="text-2xl font-bold text-white mt-1">12</h3>
+                            </div>
+                            <div class="p-2 bg-indigo-500/10 rounded-lg text-indigo-400">
+                                <i data-lucide="server"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Active -->
+                    <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 shadow-lg">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-slate-400 text-sm font-medium">정상 가동</p>
+                                <h3 class="text-2xl font-bold text-emerald-400 mt-1">10</h3>
+                            </div>
+                            <div class="p-2 bg-emerald-500/10 rounded-lg text-emerald-400">
+                                <i data-lucide="check-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Warning -->
+                    <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 shadow-lg">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-slate-400 text-sm font-medium">경고</p>
+                                <h3 class="text-2xl font-bold text-amber-400 mt-1">1</h3>
+                            </div>
+                            <div class="p-2 bg-amber-500/10 rounded-lg text-amber-400">
+                                <i data-lucide="alert-triangle"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Critical -->
+                    <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 shadow-lg">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-slate-400 text-sm font-medium">위험</p>
+                                <h3 class="text-2xl font-bold text-rose-500 mt-1">1</h3>
+                            </div>
+                            <div class="p-2 bg-rose-500/10 rounded-lg text-rose-500">
+                                <i data-lucide="alert-octagon"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls & Title -->
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <h2 class="text-lg font-semibold text-white">실시간 리소스 현황</h2>
+                    <div class="flex bg-slate-800 p-1 rounded-lg border border-slate-700">
+                        <button id="btn-grid" class="flex items-center gap-2 px-4 py-1.5 rounded-md text-sm font-medium bg-indigo-600 text-white shadow-sm transition-all">
+                            <i data-lucide="layout-grid" class="w-4 h-4"></i> 차트 보기
+                        </button>
+                        <button id="btn-table" class="flex items-center gap-2 px-4 py-1.5 rounded-md text-sm font-medium text-slate-400 hover:text-white transition-all">
+                            <i data-lucide="list" class="w-4 h-4"></i> 테이블 보기
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid View (Default) -->
+                <div id="grid-view" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
+                    <!-- 자바스크립트로 내용이 채워집니다 -->
+                    <p class="text-slate-500">데이터를 불러오는 중...</p>
+                </div>
+
+                <!-- Table View (Hidden) -->
+                <div id="table-view" class="hidden bg-slate-800 rounded-xl border border-slate-700 overflow-hidden shadow-lg">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left text-slate-400">
+                            <thead class="text-xs text-slate-200 uppercase bg-slate-700/50 border-b border-slate-600">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">서버명 / IP</th>
+                                    <th scope="col" class="px-6 py-3">상태</th>
+                                    <th scope="col" class="px-6 py-3">CPU</th>
+                                    <th scope="col" class="px-6 py-3">메모리</th>
+                                    <th scope="col" class="px-6 py-3">디스크</th>
+                                    <th scope="col" class="px-6 py-3 text-right">트래픽</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body">
+                                <!-- 자바스크립트로 내용이 채워집니다 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // DOM이 완전히 로드된 후 실행
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- 1. 데이터 생성 ---
+            const servers = Array.from({ length: 12 }, (_, i) => {
+                const id = i + 1;
+                const cpu = Math.floor(Math.random() * 100);
+                const mem = Math.floor(Math.random() * 100);
+                const disk = Math.floor(Math.random() * 90) + 10;
+                const net = Math.floor(Math.random() * 100);
+                
+                let status = 'active'; 
+                if (cpu > 90 || mem > 90) status = 'critical';
+                else if (cpu > 70 || mem > 70) status = 'warning';
+
+                return {
+                    id: id,
+                    name: `Transcoding-Node-${String(id).padStart(2, '0')}`,
+                    ip: `192.168.1.${100 + id}`,
+                    status: status,
+                    cpu: cpu,
+                    mem: mem,
+                    disk: disk,
+                    net: net
+                };
+            });
+
+            // --- 2. 헬퍼 함수 ---
+            const getColor = (val) => {
+                if (val > 90) return 'bg-rose-500';
+                if (val > 70) return 'bg-amber-500';
+                return 'bg-indigo-500';
+            };
+
+            const getStatusBadge = (status) => {
+                if (status === 'critical') return `<span class="flex h-2.5 w-2.5 rounded-full bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.6)]"></span>`;
+                if (status === 'warning') return `<span class="flex h-2.5 w-2.5 rounded-full bg-amber-500"></span>`;
+                return `<span class="flex h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]"></span>`;
+            };
+
+            // --- 3. 렌더링 함수 ---
+            
+            // Grid View 렌더링
+            const gridContainer = document.getElementById('grid-view');
+            if (gridContainer) {
+                gridContainer.innerHTML = servers.map(server => `
+                    <div class="bg-slate-800 rounded-xl border border-slate-700 p-5 hover:border-indigo-500/50 transition shadow-lg relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-1 h-full ${server.status === 'critical' ? 'bg-rose-500' : (server.status === 'warning' ? 'bg-amber-500' : 'bg-emerald-500')}"></div>
+                        
+                        <div class="flex justify-between items-center mb-4 pl-2">
+                            <div>
+                                <h3 class="font-semibold text-white text-sm">${server.name}</h3>
+                                <p class="text-xs text-slate-500 font-mono mt-0.5">${server.ip}</p>
+                            </div>
+                            ${getStatusBadge(server.status)}
+                        </div>
+
+                        <div class="space-y-4 pl-2">
+                            <!-- CPU -->
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-400">CPU</span>
+                                    <span class="font-mono ${server.cpu > 90 ? 'text-rose-400' : 'text-slate-300'}">${server.cpu}%</span>
+                                </div>
+                                <div class="w-full bg-slate-700 rounded-full h-1.5">
+                                    <div class="${getColor(server.cpu)} h-1.5 rounded-full progress-bar" style="width: ${server.cpu}%"></div>
+                                </div>
+                            </div>
+                            <!-- Memory -->
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-400">Memory</span>
+                                    <span class="font-mono ${server.mem > 90 ? 'text-rose-400' : 'text-slate-300'}">${server.mem}%</span>
+                                </div>
+                                <div class="w-full bg-slate-700 rounded-full h-1.5">
+                                    <div class="${getColor(server.mem)} h-1.5 rounded-full progress-bar" style="width: ${server.mem}%"></div>
+                                </div>
+                            </div>
+                            <!-- Disk -->
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-400">Disk</span>
+                                    <span class="font-mono text-slate-300">${server.disk}%</span>
+                                </div>
+                                <div class="w-full bg-slate-700 rounded-full h-1.5">
+                                    <div class="bg-emerald-500 h-1.5 rounded-full progress-bar" style="width: ${server.disk}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Table View 렌더링
+            const tableBody = document.getElementById('table-body');
+            if (tableBody) {
+                tableBody.innerHTML = servers.map(server => `
+                    <tr class="bg-slate-800 border-b border-slate-700 hover:bg-slate-700/50 transition">
+                        <td class="px-6 py-4 font-medium text-white whitespace-nowrap">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded bg-indigo-500/10 flex items-center justify-center text-indigo-400">
+                                    <i data-lucide="server" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <div>${server.name}</div>
+                                    <div class="text-xs text-slate-500 font-mono">${server.ip}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium 
+                                ${server.status === 'critical' ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20' : 
+                                (server.status === 'warning' ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20' : 
+                                'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20')}">
+                                ${server.status === 'critical' ? '위험' : (server.status === 'warning' ? '경고' : '정상')}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs w-8 text-right">${server.cpu}%</span>
+                                <div class="w-24 bg-slate-700 rounded-full h-1.5">
+                                    <div class="${getColor(server.cpu)} h-1.5 rounded-full" style="width: ${server.cpu}%"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs w-8 text-right">${server.mem}%</span>
+                                <div class="w-24 bg-slate-700 rounded-full h-1.5">
+                                    <div class="${getColor(server.mem)} h-1.5 rounded-full" style="width: ${server.mem}%"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs w-8 text-right">${server.disk}%</span>
+                                <div class="w-24 bg-slate-700 rounded-full h-1.5">
+                                    <div class="bg-emerald-500 h-1.5 rounded-full" style="width: ${server.disk}%"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-right font-mono text-slate-300">
+                            ${server.net} Mbps
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            // --- 4. 이벤트 리스너 연결 ---
+            const btnGrid = document.getElementById('btn-grid');
+            const btnTable = document.getElementById('btn-table');
+            const gridView = document.getElementById('grid-view');
+            const tableView = document.getElementById('table-view');
+
+            if (btnGrid && btnTable) {
+                btnGrid.addEventListener('click', () => {
+                    gridView.classList.remove('hidden');
+                    tableView.classList.add('hidden');
+                    
+                    btnGrid.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+                    btnGrid.classList.remove('text-slate-400');
+                    btnTable.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+                    btnTable.classList.add('text-slate-400');
+                });
+
+                btnTable.addEventListener('click', () => {
+                    gridView.classList.add('hidden');
+                    tableView.classList.remove('hidden');
+
+                    btnTable.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+                    btnTable.classList.remove('text-slate-400');
+                    btnGrid.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+                    btnGrid.classList.add('text-slate-400');
+                });
+            }
+
+            // --- 5. 아이콘 초기화 ---
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>
