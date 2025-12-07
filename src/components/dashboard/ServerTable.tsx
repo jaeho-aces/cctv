@@ -1,5 +1,5 @@
 import React from 'react';
-import { type ServerMetric } from './mockData';
+import { type ServerMetric } from '../../data/mockData';
 
 interface ServerTableProps {
     servers: ServerMetric[];
@@ -11,13 +11,13 @@ const ServerTable: React.FC<ServerTableProps> = ({ servers }) => {
             <table className="server-table">
                 <thead>
                     <tr>
-                        <th>Server Name</th>
-                        <th>Location</th>
+                        <th>서버 이름</th>
+                        <th>위치</th>
                         <th>CPU (%)</th>
-                        <th>Memory (%)</th>
-                        <th>Disk (%)</th>
-                        <th>Network (Mbps)</th>
-                        <th>Status</th>
+                        <th>메모리 (%)</th>
+                        <th>디스크 (%)</th>
+                        <th>네트워크 (Mbps)</th>
+                        <th>상태</th>
                     </tr>
                 </thead>
                 <tbody>

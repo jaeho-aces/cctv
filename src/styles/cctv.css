@@ -223,7 +223,7 @@
 .modal-container {
     background-color: var(--bg-primary);
     border-radius: var(--radius-lg);
-    width: 600px;
+    width: 700px;
     max-height: 90vh;
     display: flex;
     flex-direction: column;
@@ -238,7 +238,6 @@
     justify-content: space-between;
     align-items: center;
     background-color: var(--bg-secondary);
-    /* Header background */
     border-top-left-radius: var(--radius-lg);
     border-top-right-radius: var(--radius-lg);
 }
@@ -285,11 +284,12 @@
     gap: var(--spacing-md);
 }
 
-.form-group label {
+.form-group>label {
     font-size: 0.875rem;
     color: var(--text-secondary);
     text-align: right;
     padding-right: var(--spacing-sm);
+    font-weight: 500;
 }
 
 .form-group label.required::after {
@@ -319,13 +319,12 @@
     background-color: #fef2f2;
 }
 
-.checkbox-group {
-    display: flex;
-    align-items: center;
-}
-
 .checkbox-group input {
     margin-left: 0;
+    width: 1.2rem;
+    height: 1.2rem;
+    cursor: pointer;
+    accent-color: var(--accent-primary);
 }
 
 .server-select-group {
@@ -334,9 +333,15 @@
     gap: var(--spacing-md);
 }
 
+.server-select-group .form-select {
+    width: auto;
+    flex: 1;
+}
+
 .checkbox-inline {
     display: flex;
     gap: var(--spacing-md);
+    align-items: center;
 }
 
 .checkbox-inline label {
@@ -344,6 +349,15 @@
     align-items: center;
     gap: var(--spacing-xs);
     padding: 0;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.checkbox-inline input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    cursor: pointer;
+    accent-color: var(--accent-primary);
 }
 
 .input-wrapper {

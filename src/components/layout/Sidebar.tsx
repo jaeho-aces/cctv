@@ -10,19 +10,18 @@ interface SidebarProps {
 
 const Sidebar: React.FC<SidebarProps> = ({ className, activeItem, onNavigate }) => {
     const navItems = [
-        { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-        { id: 'cctv', label: 'CCTV Management', icon: Server },
-        { id: 'users', label: 'Users', icon: Users },
-        { id: 'activity', label: 'Activity', icon: Activity },
-        { id: 'settings', label: 'Settings', icon: Settings },
+        { id: 'dashboard', label: '대시보드', icon: LayoutDashboard },
+        { id: 'cctv', label: 'CCTV 관리', icon: Server },
+        { id: 'users', label: '사용자', icon: Users },
+        { id: 'activity', label: '활동 로그', icon: Activity },
+        { id: 'settings', label: '설정', icon: Settings },
     ];
 
     return (
         <aside className={clsx('sidebar', className)}>
-            <div className="sidebar-header">
-                <div className="logo">
-                    <Activity size={24} className="text-accent-primary" style={{ color: 'var(--accent-primary)' }} />
-                    <span>AdminPanel</span>
+            <div className="sidebar-header flex justify-center align-center">
+                <div className="logo w-4/5 ">
+                    <img src='/logo.svg' alt="Logo" />
                 </div>
             </div>
             <nav className="sidebar-nav">

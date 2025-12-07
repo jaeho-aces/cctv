@@ -1,20 +1,14 @@
 import React, { useState } from 'react';
-import { ChevronRight, ChevronDown, Server, MapPin } from 'lucide-react';
+import { ChevronRight, ChevronDown, Server, MapPin, Video } from 'lucide-react';
 import clsx from 'clsx';
-
-export interface TreeItem {
-    id: string;
-    label: string;
-    type: 'server' | 'region' | 'sub-region';
-    children?: TreeItem[];
-}
+import { type TreeNode as TreeNodeType } from '../../data/mockData';
 
 interface TreeMenuProps {
-    items: TreeItem[];
+    items: TreeNodeType[];
 }
 
-const TreeNode: React.FC<{ item: TreeItem; level: number }> = ({ item, level }) => {
-    const [isOpen, setIsOpen] = useState(level === 0); // Open first level by default
+const TreeNode: React.FC<{ item: TreeNodeType; level: number }> = ({ item, level }) => {
+    const [isOpen, setIsOpen] = useState(item.isOpen ?? (level === 0));
     const hasChildren = item.children && item.children.length > 0;
 
     return (
@@ -35,6 +29,7 @@ const TreeNode: React.FC<{ item: TreeItem; level: number }> = ({ item, level }) 
                     {item.type === 'server' && <Server size={14} />}
                     {item.type === 'region' && <MapPin size={14} />}
                     {item.type === 'sub-region' && <MapPin size={14} />}
+                    {item.type === 'camera' && <Video size={14} />}
                 </span>
                 <span className="tree-label">{item.label}</span>
             </div>

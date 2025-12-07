@@ -1,30 +1,32 @@
-import { useState } from 'react';
-import {
-    Activity,
-    LayoutDashboard,
-    Server,
-    Settings,
-    Bell,
-    Video
-} from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
-import Dashboard from './design2/Dashboard';
-import CCTV from './design2/CCTV';
-import '../../styles/design2.css';
-
+import { useEffect, useState } from "react";
+import { LayoutDashboard, Video, Bell, Settings } from "lucide-react";
+import Dashboard from "./design2/Dashboard";
+import CCTV from "./design2/CCTV";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const Design2 = () => {
+    const location = useLocation();
     const navigate = useNavigate();
-    const [activePage, setActivePage] = useState<'dashboard' | 'cctv'>('dashboard');
+    const [activePage, setActivePage] = useState<'dashboard' | 'cctv-view' | 'cctv-manage'>('dashboard');
+
+    useEffect(() => {
+        if (location.pathname === '/design2') {
+            setActivePage('dashboard');
+        } else if (location.pathname === '/design2/cctv-view') {
+            setActivePage('cctv-view');
+        } else if (location.pathname === '/design2/cctv-manage') {
+            setActivePage('cctv-manage');
+        }
+    }, [location]);
 
     return (
         <div className="d2-container">
             {/* Sidebar */}
             <aside className="d2-sidebar">
                 <div className="d2-sidebar-header">
-                    <div className="d2-logo">
-                        <Activity size={24} />
-                        <span>NetGuard</span>
+                    <div className="d2-logo flex !justify-center !items-center">
+                        <img src='/ci.svg' alt="Logo" className='h-4 mr-1' />
+                        <p className='text-white font-medium text-xl/40'>한국도로공사</p>
                     </div>
                 </div>
                 <nav className="d2-nav">
@@ -36,14 +38,33 @@ const Design2 = () => {
                         <LayoutDashboard size={20} />
                         <span className="font-medium">대시보드</span>
                     </button>
-                    <button
-                        onClick={() => setActivePage('cctv')}
-                        className={`d2-nav-item ${activePage === 'cctv' ? 'active' : 'inactive'}`}
-                        style={{ width: '100%', cursor: 'pointer', background: 'none', border: activePage === 'cctv' ? '' : 'none', textAlign: 'left' }}
-                    >
+                    {/* CCTV 메뉴 */}
+                    <span className="d2-nav-item inactive" style={{ width: '100%', cursor: 'default', background: 'none', border: 'none', textAlign: 'left' }}>
                         <Video size={20} />
                         <span>CCTV 영상</span>
-                    </button>
+                    </span>
+                    <div className="ml-4 flex flex-col gap-1">
+                        <button
+                            className={`d2-nav-item ${activePage === 'cctv-view' ? 'active' : 'inactive'}`}
+                            style={{ width: '100%', cursor: 'pointer', background: 'none', border: activePage === 'cctv-view' ? '' : 'none', textAlign: 'left' }}
+                            onClick={() => { navigate('/design2/cctv-view'); setActivePage('cctv-view'); }}
+                        >
+                            영상 보기
+                        </button>
+                        <button
+                            className={`d2-nav-item ${activePage === 'cctv-manage' ? 'active' : 'inactive'}`}
+                            style={{ width: '100%', cursor: 'pointer', background: 'none', border: activePage === 'cctv-manage' ? '' : 'none', textAlign: 'left' }}
+                            onClick={() => { navigate('/design2/cctv-manage'); setActivePage('cctv-manage'); }}
+                        >
+                            장치 관리
+                        </button>
+                        <a href="#" className="d2-nav-item inactive" style={{ width: '100%', textAlign: 'left' }}>
+                            일반 관리
+                        </a>
+                        <a href="#" className="d2-nav-item inactive" style={{ width: '100%', textAlign: 'left' }}>
+                            주의사항
+                        </a>
+                    </div>
                     <a href="#" className="d2-nav-item inactive">
                         <Settings size={20} />
                         <span>설정</span>
@@ -57,32 +78,8 @@ const Design2 = () => {
                 {/* Top Header */}
                 <header className="d2-header">
                     <h1 className="text-xl font-semibold text-white">
-                        {activePage === 'dashboard' ? '인프라 모니터링' : 'CCTV 관제'}
+                        CCTV 영상 인터넷 제공 시스템
                     </h1>
-
-                    {/* Design Switcher */}
-                    <div className="flex items-center gap-2" style={{ display: 'flex', gap: '0.5rem' }}>
-                        <button
-                            onClick={() => navigate('/design1')}
-                            className="d2-toggle-btn inactive"
-                            style={{ cursor: 'pointer', border: '1px solid #334155' }}
-                        >
-                            Design 1
-                        </button>
-                        <button
-                            className="d2-toggle-btn active"
-                            style={{ cursor: 'default' }}
-                        >
-                            Design 2
-                        </button>
-                        <button
-                            onClick={() => navigate('/design3')}
-                            className="d2-toggle-btn inactive"
-                            style={{ cursor: 'pointer', border: '1px solid #334155' }}
-                        >
-                            Design 3
-                        </button>
-                    </div>
 
                     <div className="flex items-center gap-4">
                         <button className="p-2 text-slate-400 hover:text-white rounded-full relative">
@@ -93,7 +90,7 @@ const Design2 = () => {
                 </header>
 
                 {/* Content Area */}
-                {activePage === 'dashboard' ? <Dashboard /> : <CCTV />}
+                {activePage === 'dashboard' ? <Dashboard /> : <CCTV activePage={activePage} />}
 
             </main>
         </div>

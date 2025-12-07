@@ -15,14 +15,14 @@ const ViewToggle: React.FC<ViewToggleProps> = ({ view, onToggle }) => {
                 onClick={() => onToggle('grid')}
             >
                 <LayoutGrid size={16} />
-                <span>Grid</span>
+                <span>그리드</span>
             </button>
             <button
                 className={clsx('toggle-btn', { active: view === 'table' })}
                 onClick={() => onToggle('table')}
             >
                 <Table size={16} />
-                <span>Table</span>
+                <span>테이블</span>
             </button>
         </div>
     );

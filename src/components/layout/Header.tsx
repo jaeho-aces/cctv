@@ -6,7 +6,7 @@ interface HeaderProps {
     title?: string;
 }
 
-const Header: React.FC<HeaderProps> = ({ title = 'Dashboard' }) => {
+const Header: React.FC<HeaderProps> = ({ title = 'CCTV 영상 인터넷 제공 시스템' }) => {
     const navigate = useNavigate();
     const location = useLocation();
     const activeDesign = location.pathname.includes('design2') ? 'design2' : location.pathname.includes('design3') ? 'design3' : 'design1';
@@ -17,53 +17,6 @@ const Header: React.FC<HeaderProps> = ({ title = 'Dashboard' }) => {
                 <div className="header-title">{title}</div>
             </div>
 
-            <div className="header-center" style={{ display: 'flex', gap: '1rem' }}>
-                <button
-                    className={`design-btn ${activeDesign === 'design1' ? 'active' : ''}`}
-                    onClick={() => navigate('/design1')}
-                    style={{
-                        padding: '0.5rem 1rem',
-                        borderRadius: '0.375rem',
-                        backgroundColor: activeDesign === 'design1' ? 'var(--accent-primary)' : 'transparent',
-                        color: activeDesign === 'design1' ? '#fff' : 'var(--text-secondary)',
-                        border: '1px solid var(--border-color)',
-                        cursor: 'pointer',
-                        transition: 'all 0.2s'
-                    }}
-                >
-                    Design 1
-                </button>
-                <button
-                    className={`design-btn ${activeDesign === 'design2' ? 'active' : ''}`}
-                    onClick={() => navigate('/design2')}
-                    style={{
-                        padding: '0.5rem 1rem',
-                        borderRadius: '0.375rem',
-                        backgroundColor: activeDesign === 'design2' ? 'var(--accent-primary)' : 'transparent',
-                        color: activeDesign === 'design2' ? '#fff' : 'var(--text-secondary)',
-                        border: '1px solid var(--border-color)',
-                        cursor: 'pointer',
-                        transition: 'all 0.2s'
-                    }}
-                >
-                    Design 2
-                </button>
-                <button
-                    className={`design-btn ${activeDesign === 'design3' ? 'active' : ''}`}
-                    onClick={() => navigate('/design3')}
-                    style={{
-                        padding: '0.5rem 1rem',
-                        borderRadius: '0.375rem',
-                        backgroundColor: activeDesign === 'design3' ? 'var(--accent-primary)' : 'transparent',
-                        color: activeDesign === 'design3' ? '#fff' : 'var(--text-secondary)',
-                        border: '1px solid var(--border-color)',
-                        cursor: 'pointer',
-                        transition: 'all 0.2s'
-                    }}
-                >
-                    Design 3
-                </button>
-            </div>
 
             <div className="header-actions">
                 <button className="icon-btn" style={{ color: 'var(--text-secondary)' }}>

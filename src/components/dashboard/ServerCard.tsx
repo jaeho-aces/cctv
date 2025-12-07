@@ -1,5 +1,5 @@
 import React from 'react';
-import { type ServerMetric } from './mockData';
+import { type ServerMetric } from '../../data/mockData';
 
 interface ServerCardProps {
     server: ServerMetric;
@@ -35,9 +35,9 @@ const ServerCard: React.FC<ServerCardProps> = ({ server }) => {
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 <MetricBar label="CPU" value={server.cpu} color="#3b82f6" />
-                <MetricBar label="Memory" value={server.memory} color="#10b981" />
-                <MetricBar label="Disk" value={server.disk} color="#f59e0b" />
-                <MetricBar label="Network" value={Math.min(server.network, 100)} color="#8b5cf6" />
+                <MetricBar label="메모리" value={server.memory} color="#10b981" />
+                <MetricBar label="디스크" value={server.disk} color="#f59e0b" />
+                <MetricBar label="네트워크" value={Math.min(server.network, 100)} color="#8b5cf6" />
             </div>
         </div>
     );

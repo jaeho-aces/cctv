@@ -1,63 +1,22 @@
 import React from 'react';
-import TreeMenu, { type TreeItem } from './TreeMenu';
-
-const mockTreeData: TreeItem[] = [
-    {
-        id: 's1',
-        label: '172.16.13.21',
-        type: 'server',
-        children: [
-            {
-                id: 'r1',
-                label: 'Seoul HQ',
-                type: 'region',
-                children: [
-                    { id: 'sr1', label: 'Main Entrance', type: 'sub-region' },
-                    { id: 'sr2', label: 'Lobby', type: 'sub-region' },
-                ],
-            },
-            {
-                id: 'r2',
-                label: 'Busan Branch',
-                type: 'region',
-                children: [
-                    { id: 'sr3', label: 'Parking Lot', type: 'sub-region' },
-                ],
-            },
-        ],
-    },
-    {
-        id: 's2',
-        label: '172.16.13.22',
-        type: 'server',
-        children: [
-            {
-                id: 'r3',
-                label: 'Gimcheon Office',
-                type: 'region',
-                children: [
-                    { id: 'sr4', label: 'Server Room', type: 'sub-region' },
-                ],
-            },
-        ],
-    },
-];
+import TreeMenu from './TreeMenu';
+import { mockTreeData } from '../../data/mockData';
 
 const VideoView: React.FC = () => {
     return (
         <div className="video-view-container">
             <div className="tree-sidebar">
-                <div className="tree-header">Region / Server</div>
+                <div className="tree-header">지역 / 서버</div>
                 <div className="tree-content">
                     <TreeMenu items={mockTreeData} />
                 </div>
             </div>
             <div className="video-grid-container">
                 <div className="video-grid">
-                    {Array.from({ length: 6 }).map((_, i) => (
+                    {Array.from({ length: 9 }).map((_, i) => (
                         <div key={i} className="video-placeholder">
                             <div className="video-overlay">CAM-{i + 1}</div>
-                            <span>No Signal</span>
+                            <span>신호 없음</span>
                         </div>
                     ))}
                 </div>

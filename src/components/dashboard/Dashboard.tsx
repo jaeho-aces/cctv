@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { generateMockData, type ServerMetric } from './mockData';
+import { generateServerData, type ServerMetric } from '../../data/mockData';
 import ServerCard from './ServerCard';
 import ServerTable from './ServerTable';
 import ViewToggle from './ViewToggle';
+import StatusCharts from './StatusCharts';
 import '../../styles/dashboard.css';
 
 const Dashboard: React.FC = () => {
     const [view, setView] = useState<'grid' | 'table'>('grid');
-    const [servers, setServers] = useState<ServerMetric[]>(() => generateMockData());
+    const [servers, setServers] = useState<ServerMetric[]>(() => generateServerData());
 
     useEffect(() => {
         // Simulate real-time updates
@@ -24,14 +25,21 @@ const Dashboard: React.FC = () => {
     }, []);
 
     return (
-        <div className="dashboard-container">
-            <div className="dashboard-header">
+        <div className="dashboard-container !-mt-4 !gap-0">
+            <div className="dashboard-header mb-4">
                 <div>
-                    <h2 style={{ fontSize: '1.5rem', fontWeight: 600, marginBottom: '0.5rem' }}>Server Monitoring</h2>
-                    <p style={{ color: 'var(--text-secondary)' }}>Real-time status of video transcoding servers</p>
+                    <h2 style={{ fontSize: '1.5rem', fontWeight: 600, marginBottom: '0.125rem' }}>서버 모니터링</h2>
+                    <p style={{ color: 'var(--text-secondary)' }}>영상 변환/분배 서버 실시간 상태</p>
                 </div>
-                <ViewToggle view={view} onToggle={setView} />
             </div>
+
+            <StatusCharts />
+
+            <div className='flex justify-end mb-2'>
+                <ViewToggle view={view} onToggle={setView} />
+
+            </div>
+
 
             {view === 'grid' ? (
                 <div className="server-grid">

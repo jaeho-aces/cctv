@@ -8,53 +8,23 @@ import {
     List
 } from 'lucide-react';
 import '../../../styles/design2.css';
-
-interface ServerData {
-    id: number;
-    name: string;
-    ip: string;
-    status: 'active' | 'warning' | 'critical';
-    cpu: number;
-    mem: number;
-    disk: number;
-    net: number;
-}
+import { generateServerData, type ServerMetric } from '../../../data/mockData';
 
 const Dashboard = () => {
     const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
-    const [servers, setServers] = useState<ServerData[]>([]);
+    const [servers, setServers] = useState<ServerMetric[]>([]);
 
     // Data Generation
     useEffect(() => {
-        const generateData = () => {
-            return Array.from({ length: 12 }, (_, i) => {
-                const id = i + 1;
-                const cpu = Math.floor(Math.random() * 100);
-                const mem = Math.floor(Math.random() * 100);
-                const disk = Math.floor(Math.random() * 90) + 10;
-                const net = Math.floor(Math.random() * 100);
-
-                let status: 'active' | 'warning' | 'critical' = 'active';
-                if (cpu > 90 || mem > 90) status = 'critical';
-                else if (cpu > 70 || mem > 70) status = 'warning';
-
-                return {
-                    id: id,
-                    name: `Transcoding-Node-${String(id).padStart(2, '0')}`,
-                    ip: `192.168.1.${100 + id}`,
-                    status: status,
-                    cpu: cpu,
-                    mem: mem,
-                    disk: disk,
-                    net: net
-                };
-            });
-        };
-
-        setServers(generateData());
+        setServers(generateServerData());
 
         const interval = setInterval(() => {
-            setServers(generateData());
+            setServers(prev => prev.map(server => ({
+                ...server,
+                cpu: Math.max(0, Math.min(100, server.cpu + Math.floor(Math.random() * 10) - 5)),
+                memory: Math.max(0, Math.min(100, server.memory + Math.floor(Math.random() * 10) - 5)),
+                network: Math.max(0, parseFloat((server.network + (Math.random() * 10 - 5)).toFixed(2))),
+            })));
         }, 2000);
 
         return () => clearInterval(interval);
@@ -185,10 +155,10 @@ const Dashboard = () => {
                                 <div>
                                     <div className="flex justify-between text-xs mb-1" style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.25rem', fontSize: '0.75rem' }}>
                                         <span className="text-slate-400">Memory</span>
-                                        <span className={`font-mono ${server.mem > 90 ? 'text-rose-400' : 'text-slate-300'}`}>{server.mem}%</span>
+                                        <span className={`font-mono ${server.memory > 90 ? 'text-rose-400' : 'text-slate-300'}`}>{server.memory}%</span>
                                     </div>
                                     <div className="d2-progress-bg">
-                                        <div className={`d2-progress-fill ${getColor(server.mem)}`} style={{ width: `${server.mem}%` }}></div>
+                                        <div className={`d2-progress-fill ${getColor(server.memory)}`} style={{ width: `${server.memory}%` }}></div>
                                     </div>
                                 </div>
                                 {/* Disk */}
@@ -256,9 +226,9 @@ const Dashboard = () => {
                                         </td>
                                         <td>
                                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                                                <span style={{ fontSize: '0.75rem', width: '2rem', textAlign: 'right' }}>{server.mem}%</span>
+                                                <span style={{ fontSize: '0.75rem', width: '2rem', textAlign: 'right' }}>{server.memory}%</span>
                                                 <div style={{ width: '6rem', height: '0.375rem', backgroundColor: '#334155', borderRadius: '9999px' }}>
-                                                    <div className={`d2-progress-fill ${getColor(server.mem)}`} style={{ width: `${server.mem}%` }}></div>
+                                                    <div className={`d2-progress-fill ${getColor(server.memory)}`} style={{ width: `${server.memory}%` }}></div>
                                                 </div>
                                             </div>
                                         </td>
@@ -271,7 +241,7 @@ const Dashboard = () => {
                                             </div>
                                         </td>
                                         <td style={{ textAlign: 'right', fontFamily: 'monospace', color: '#cbd5e1' }}>
-                                            {server.net} Mbps
+                                            {server.network} Mbps
                                         </td>
                                     </tr>
                                 ))}

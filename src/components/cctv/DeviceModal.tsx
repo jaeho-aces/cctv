@@ -22,90 +22,89 @@ const DeviceModal: React.FC<DeviceModalProps> = ({ isOpen, onClose, title }) => 
                     </button>
                 </div>
                 <div className="modal-content">
-                    <div className="form-notice">** Required fields</div>
+                    <div className="form-notice">** 필수 입력 항목</div>
 
                     <div className="form-grid">
                         <div className="form-group">
-                            <label className="required">Camera Number</label>
+                            <label className="required">카메라 번호</label>
                             <div className="input-wrapper">
                                 <input type="text" className="form-input error" defaultValue="1234" />
-                                <span className="error-icon">!</span>
                             </div>
                         </div>
 
                         <div className="form-group">
-                            <label className="required">HQ</label>
+                            <label className="required">본부</label>
                             <select className="form-select">
-                                <option>Construction Dept</option>
+                                <option>건설본부</option>
                             </select>
                         </div>
 
                         <div className="form-group">
-                            <label className="required">Branch</label>
+                            <label className="required">지사</label>
                             <select className="form-select">
-                                <option>Select Branch</option>
+                                <option>지사 선택</option>
                             </select>
                         </div>
 
                         <div className="form-group">
-                            <label className="required">Route</label>
+                            <label className="required">노선</label>
                             <select className="form-select">
-                                <option>Gyeongbu Expressway(1)</option>
+                                <option>경부선(1)</option>
                             </select>
                         </div>
 
                         <div className="form-group">
-                            <label>Highway Name</label>
+                            <label>고속도로명</label>
                             <input type="text" className="form-input" />
                         </div>
 
                         <div className="form-group">
-                            <label>Highway ID</label>
+                            <label>고속도로 ID</label>
                             <input type="text" className="form-input" />
                         </div>
 
                         <div className="form-group">
-                            <label className="required">Milestone</label>
+                            <label className="required">이정</label>
                             <input type="text" className="form-input" defaultValue="120.00" />
                         </div>
 
                         <div className="form-group">
-                            <label className="required">Install Region</label>
-                            <input type="text" className="form-input" defaultValue="Yangjae" />
+                            <label className="required">설치 지역</label>
+                            <input type="text" className="form-input" defaultValue="양재" />
                         </div>
 
                         <div className="form-group full-width">
-                            <label className="required">Encoder URL</label>
+                            <label className="required">인코더 URL</label>
                             <input type="text" className="form-input" placeholder="rtsp://..." />
                         </div>
 
                         <div className="form-group">
-                            <label>WMS Port</label>
+                            <label>WMS 포트</label>
                             <input type="text" className="form-input" />
                         </div>
 
                         <div className="form-group">
-                            <label>Link Start</label>
+                            <label>링크 시작</label>
                             <input type="text" className="form-input" />
                         </div>
 
                         <div className="form-group">
-                            <label>Link End</label>
+                            <label>링크 종료</label>
                             <input type="text" className="form-input" />
                         </div>
 
                         <div className="form-group">
-                            <label>Direction</label>
+                            <label>방향</label>
                             <input type="text" className="form-input" />
                         </div>
 
                         <div className="form-group">
-                            <label>Longitude</label>
+                            <label>경도</label>
                             <input type="text" className="form-input" />
                         </div>
 
                         <div className="form-group">
-                            <label>Latitude</label>
+                            <label>위도</label>
                             <input type="text" className="form-input" />
                         </div>
 
@@ -120,20 +119,20 @@ const DeviceModal: React.FC<DeviceModalProps> = ({ isOpen, onClose, title }) => 
                         </div>
 
                         <div className="form-group">
-                            <label className="required">Convert Server</label>
+                            <label className="required">변환 서버</label>
                             <div className="server-select-group">
                                 <select className="form-select">
                                     <option>172.16.13.21</option>
                                 </select>
                                 <div className="checkbox-inline">
-                                    <label><input type="checkbox" defaultChecked /> Live</label>
+                                    <label><input type="checkbox" defaultChecked /> 라이브</label>
                                     <label><input type="checkbox" defaultChecked /> JPG</label>
                                 </div>
                             </div>
                         </div>
 
                         <div className="form-group">
-                            <label className="required">Add Save</label>
+                            <label className="required">저장 추가</label>
                             <div className="checkbox-inline">
                                 <label><input type="checkbox" /> MP4</label>
                                 <label><input type="checkbox" /> JPG</label>
@@ -141,9 +140,9 @@ const DeviceModal: React.FC<DeviceModalProps> = ({ isOpen, onClose, title }) => 
                         </div>
 
                         <div className="form-group">
-                            <label className="required">Media Server</label>
+                            <label className="required">미디어 서버</label>
                             <select className="form-select">
-                                <option>Not Selected</option>
+                                <option>선택 안함</option>
                             </select>
                         </div>
 
@@ -153,7 +152,7 @@ const DeviceModal: React.FC<DeviceModalProps> = ({ isOpen, onClose, title }) => 
                         </div>
 
                         <div className="form-group">
-                            <label>HLS Duration</label>
+                            <label>HLS 지속시간</label>
                             <input type="text" className="form-input" defaultValue="30" />
                         </div>
 
@@ -163,21 +162,20 @@ const DeviceModal: React.FC<DeviceModalProps> = ({ isOpen, onClose, title }) => 
                         </div>
 
                         <div className="form-group full-width">
-                            <label>Public URL</label>
+                            <label>공개 URL</label>
                             <input type="text" className="form-input" defaultValue="konway10.hscdn.com" disabled />
                         </div>
 
                         <div className="form-group">
-                            <label>Stream Usage</label>
+                            <label>스트림 용도</label>
                             <input type="text" className="form-input" defaultValue="exlive" disabled />
                         </div>
 
                     </div>
                 </div>
                 <div className="modal-footer">
-                    <Button variant="primary" onClick={onClose}>Confirm</Button>
-                    <Button variant="secondary">Continue</Button>
-                    <Button variant="secondary" onClick={onClose}>Cancel</Button>
+                    <Button variant="primary" onClick={onClose}>저장</Button>
+                    <Button variant="secondary" onClick={onClose}>취소</Button>
                 </div>
             </div>
         </div>
