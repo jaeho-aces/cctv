@@ -1,5 +1,5 @@
 import React from 'react';
-import { LayoutDashboard, Server, Settings, Activity, Users } from 'lucide-react';
+import { LayoutDashboard, Server, Settings, Activity, Users, Video } from 'lucide-react';
 import clsx from 'clsx';
 
 interface SidebarProps {
@@ -10,10 +10,11 @@ interface SidebarProps {
 
 const Sidebar: React.FC<SidebarProps> = ({ className, activeItem, onNavigate }) => {
     const navItems = [
-        { id: 'dashboard', label: '대시보드', icon: LayoutDashboard },
-        { id: 'cctv', label: 'CCTV 관리', icon: Server },
-        { id: 'users', label: '사용자', icon: Users },
-        { id: 'activity', label: '활동 로그', icon: Activity },
+        { id: 'dashboard', label: '시스템 현황', icon: LayoutDashboard },
+        { id: 'server-status', label: '서버별 현황', icon: Activity },
+        { id: 'cctv', label: '영상 보기', icon: Video },
+        { id: 'device-manage', label: '장치 관리', icon: Server },
+        { id: 'general-manage', label: '일반 관리', icon: Users },
         { id: 'settings', label: '설정', icon: Settings },
     ];
 

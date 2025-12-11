@@ -1,5 +1,5 @@
 import React from 'react';
-import Sidebar from './Sidebar';
+
 import Header from './Header';
 import '../../styles/layout.css';
 
@@ -11,10 +11,9 @@ interface LayoutProps {
 
 const Layout: React.FC<LayoutProps> = ({ children, activeItem, onNavigate }) => {
     return (
-        <div className="app-layout">
-            <Sidebar activeItem={activeItem} onNavigate={onNavigate} />
+        <div className="app-layout flex-col">
             <div className="main-content">
-                <Header />
+                <Header activeItem={activeItem} onNavigate={onNavigate} />
                 <main className="page-content">
                     {children}
                 </main>

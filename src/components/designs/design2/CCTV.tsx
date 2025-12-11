@@ -160,7 +160,7 @@ const CCTV = ({ activePage }: { activePage: 'dashboard' | 'cctv-view' | 'cctv-ma
                         {/* Left Panel: Tree View */}
                         <div className="d2-card" style={{ width: '280px', display: 'flex', flexDirection: 'column', padding: '0', overflow: 'hidden' }}>
                             <div className="p-4 border-b border-slate-700 flex justify-between items-center" style={{ padding: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                <h3 className="font-semibold text-white">Device Tree</h3>
+                                <h3 className="font-semibold text-white"></h3>
                                 <button onClick={() => setIsModalOpen(true)} className="p-1 hover:bg-slate-700 rounded text-indigo-400">
                                     <Plus size={18} />
                                 </button>
@@ -179,7 +179,6 @@ const CCTV = ({ activePage }: { activePage: 'dashboard' | 'cctv-view' | 'cctv-ma
                             <div className="d2-card p-3 flex justify-between items-center" style={{ padding: '0.75rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                 <div className="flex gap-2" style={{ display: 'flex', gap: '0.5rem' }}>
                                     <button className="d2-toggle-btn active">Live View</button>
-                                    <button className="d2-toggle-btn inactive">Playback</button>
                                 </div>
                                 <div className="flex gap-2" style={{ display: 'flex', gap: '0.5rem', width: '140px' }}>
                                     <Select
